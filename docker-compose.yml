@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: user_wallet
+      POSTGRES_PASSWORD: password_wallet
+      POSTGRES_DB: wallet_db
+    ports:
+      - "5432:5432"
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/code/app
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://user_wallet:password_wallet@db:5432/wallet_db
